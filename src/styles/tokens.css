@@ -1,0 +1,44 @@
+:root {
+  /* Brand Colors */
+  --navy-900: #0F1B2D;
+  --navy-700: #1E3050;
+  
+  /* Foundation */
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --border: #E3E6EB;
+  
+  /* Text */
+  --text: #101828;
+  --text-muted: #667085;
+  
+  /* Semantic */
+  --accent: #0E9F8E;
+  --accent-soft: #E6F6F4;
+  --warn: #B54708;
+  --danger: #B42318;
+  
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-full: 999px;
+  
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Typography */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-display: 36px;
+}
