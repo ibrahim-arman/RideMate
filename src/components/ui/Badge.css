@@ -1,0 +1,29 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.badge-neutral {
+  background-color: var(--bg);
+  color: var(--text-muted);
+}
+
+.badge-success {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge-warning {
+  background-color: #FEF0C7;
+  color: var(--warn);
+}
+
+.badge-error {
+  background-color: #FEE4E2;
+  color: var(--danger);
+}
