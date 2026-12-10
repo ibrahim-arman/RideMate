@@ -5,12 +5,12 @@
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.35);
-  color: var(--text);
+  background: rgba(99, 102, 241, 0.42);
+  color: #ffffff;
 }
 
 .site-auth-error {
-  max-width: 1160px;
+  max-width: 1180px;
   margin: var(--space-3) auto 0;
   padding: var(--space-3) var(--space-4);
   color: var(--danger);

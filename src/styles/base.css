@@ -11,6 +11,8 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
+  scrollbar-color: rgba(148, 160, 186, 0.28) #05060b;
+  scrollbar-width: thin;
 }
 
 body {
@@ -24,13 +26,33 @@ body {
   overflow-x: hidden;
 }
 
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05060b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 160, 186, 0.22);
+  border-radius: 999px;
+  border: 2px solid #05060b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 160, 186, 0.42);
+}
+
 h1,
 h2,
 h3,
 h4 {
   font-family: var(--font-display);
   color: var(--text);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
 a {
@@ -47,7 +69,7 @@ textarea {
 }
 
 .container {
-  max-width: 1160px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 var(--space-4);
 }

@@ -1,190 +1,144 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
-import { Badge } from '../components/ui/Badge';
 import { useAuth } from '../context/AuthContext';
 import './LandingPage.css';
-
-const VALUE_ITEMS = [
-  {
-    num: '01',
-    title: 'Made for campus',
-    body: 'Planned around the routes and routines students already share.',
-    tag: 'Campus routes',
-  },
-  {
-    num: '02',
-    title: 'Clear plans',
-    body: 'Ride details and communication are part of the product roadmap.',
-    tag: 'Roadmap',
-  },
-  {
-    num: '03',
-    title: 'Community first',
-    body: 'Built with student needs at the center as the marketplace takes shape.',
-    tag: 'Student focus',
-  },
-];
 
 export default function LandingPage() {
   const { user, configured } = useAuth();
   const navigate = useNavigate();
-  const pageRef = useRef(null);
-
-  useEffect(() => {
-    const root = pageRef.current;
-    if (!root) return undefined;
-
-    const revealEls = Array.from(root.querySelectorAll('[data-reveal]'));
-    if (revealEls.length === 0) return undefined;
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
-      revealEls.forEach((el) => el.classList.add('is-revealed'));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    revealEls.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
 
   return (
-    <main ref={pageRef} className="landing-page">
-      <div className="landing-orbs" aria-hidden="true">
-        <span className="orb orb-violet" />
-        <span className="orb orb-cyan" />
-      </div>
-
-      <section className="landing-hero">
-        <div className="landing-copy">
-          <div className="landing-status-row">
-            <div className="landing-kicker">
-              <span className="kicker-dot" aria-hidden="true" />
-              <span>CAMPUS RIDES, TOGETHER</span>
-            </div>
-            <Badge variant="info" className="landing-progress-badge">
-              Marketplace in progress
-            </Badge>
+    <main className="landing-page">
+      <section className="hero-section" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <div className="hero-eyebrow-row">
+            <span className="hero-pill">
+              <span className="hero-pill-dot" aria-hidden="true" />
+              <span>CAMPUS CARPOOLING</span>
+            </span>
+            <span className="hero-phase-tag">Marketplace in development</span>
           </div>
 
-          <h1>
-            Your campus.
-            <br />
-            <span className="headline-gradient">Your route.</span>
-            <br />
-            Your RideMate.
+          <h1 id="hero-title" className="hero-headline">
+            Shared campus rides,{' '}
+            <span className="hero-headline-gradient">built for students.</span>
           </h1>
 
-          <p className="landing-subtitle">
-            We’re building a simpler way for university students to coordinate shared rides around campus life.
+          <p className="hero-subtitle">
+            RideMate is an upcoming student ride-sharing board designed around university schedules, trusted campus communities, and clear trip coordination.
           </p>
 
-          <div className="landing-actions">
+          <div className="hero-actions">
             <Button size="lg" onClick={() => navigate(user ? '/app' : '/signup')}>
-              {user ? 'Go to my account' : 'Get started'}
+              {user ? 'Go to my account' : 'Create an account'}
             </Button>
-            <Link className="landing-secondary-cta" to="/styleguide">
-              Explore the styleguide <span aria-hidden="true">→</span>
-            </Link>
+            <div className="hero-board-links">
+              <Link className="hero-ghost-link" to="/offers">
+                Ride offers <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="hero-ghost-link" to="/requests">
+                Ride requests <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
 
           {!configured && (
-            <div className="backend-note" role="status">
-              <span className="backend-note-dot" aria-hidden="true" />
-              <span>Connect a Supabase project to enable account creation and sign in.</span>
+            <div className="hero-config-banner" role="status">
+              <span className="config-banner-dot" aria-hidden="true" />
+              <span>
+                Backend not connected yet — add your Supabase URL and anon key to <code>.env.local</code> to enable sign in.
+              </span>
             </div>
           )}
 
-          <div className="landing-trust">
-            <span className="trust-check" aria-hidden="true">✓</span>
-            <span>Built for student communities · Foundation &amp; auth ready</span>
-          </div>
-        </div>
-
-        <div className="landing-art" aria-hidden="true">
-          <div className="art-grid" />
-          <div className="art-glow" />
-          <svg className="art-svg" viewBox="0 0 420 340" preserveAspectRatio="none" fill="none">
-            <defs>
-              <linearGradient id="routeGrad" x1="40" y1="260" x2="380" y2="80" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#8b5cf6" />
-                <stop offset="50%" stopColor="#3b82f6" />
-                <stop offset="100%" stopColor="#22d3ee" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M52 248 C 120 245, 145 120, 210 170 C 275 220, 305 95, 368 92"
-              stroke="rgba(255,255,255,0.08)"
-              strokeWidth="2"
-              strokeDasharray="6 6"
-            />
-            <path
-              d="M52 248 C 120 245, 145 120, 210 170 C 275 220, 305 95, 368 92"
-              stroke="url(#routeGrad)"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-            />
-          </svg>
-
-          <div className="art-node node-start">
-            <span className="node-ping" />
-            <span className="node-core" />
-          </div>
-          <div className="art-node node-end">
-            <span className="node-ping" />
-            <span className="node-core" />
-          </div>
-
-          <div className="art-label label-campus">CAMPUS</div>
-          <div className="art-label label-home">YOUR NEIGHBORHOOD</div>
-
-          <div className="art-emblem">
-            <span>R</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="landing-roadmap-banner" data-reveal aria-label="Development status">
-        <div className="roadmap-banner-inner">
-          <span className="roadmap-pill">Early Foundation</span>
-          <p>
-            The ride marketplace is still being built. Account sign-in is live once Supabase is connected; ride listings and matching arrive in upcoming phases.
+          <p className="hero-footnote">
+            <span className="footnote-dot" aria-hidden="true" />
+            <span>Authentication foundation ready · Listings launch in Phase 2</span>
           </p>
         </div>
-      </section>
 
-      <section className="landing-values" aria-label="RideMate values">
-        {VALUE_ITEMS.map((item, idx) => (
-          <article
-            key={item.num}
-            className="value-card"
-            data-reveal
-            style={{ '--reveal-delay': `${idx * 80}ms` }}
-          >
-            <div className="value-card-top">
-              <span className="value-icon">{item.num}</span>
-              <span className="value-tag">{item.tag}</span>
+        <div className="hero-visual" aria-label="Illustrative campus route concept">
+          <div className="route-stage">
+            <div className="route-stage-grid" aria-hidden="true" />
+            <div className="route-stage-glow" aria-hidden="true" />
+
+            <div className="route-stage-header">
+              <div className="route-stage-title">
+                <span className="stage-dot" aria-hidden="true" />
+                <span>Route concept</span>
+              </div>
+              <span className="illustrative-badge">Illustrative only</span>
             </div>
-            <h2>{item.title}</h2>
-            <p>{item.body}</p>
-          </article>
-        ))}
+
+            <div className="route-canvas" aria-hidden="true">
+              <svg
+                className="route-svg"
+                viewBox="0 0 460 280"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                <defs>
+                  <linearGradient id="heroRouteGrad" x1="48" y1="220" x2="412" y2="62" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#6366f1" />
+                    <stop offset="52%" stopColor="#38bdf8" />
+                    <stop offset="100%" stopColor="#2dd4bf" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M48 214 C 128 212, 152 104, 230 142 C 306 178, 336 72, 412 66"
+                  stroke="rgba(255, 255, 255, 0.08)"
+                  strokeWidth="2"
+                  strokeDasharray="6 6"
+                />
+                <path
+                  d="M48 214 C 128 212, 152 104, 230 142 C 306 178, 336 72, 412 66"
+                  stroke="url(#heroRouteGrad)"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <div className="route-node node-origin">
+                <span className="node-halo" />
+                <span className="node-center" />
+                <div className="node-chip chip-origin">
+                  <span className="chip-kicker">START</span>
+                  <span className="chip-name">Neighborhood</span>
+                </div>
+              </div>
+
+              <div className="route-hub">
+                <div className="hub-ring" />
+                <div className="hub-core">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 17C7.5 17 9 7 13.5 7C17 7 16.5 15 20 15"
+                      stroke="white"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="4.5" cy="17" r="2" fill="white" />
+                    <circle cx="20" cy="15" r="2" fill="#67e8f9" />
+                  </svg>
+                </div>
+              </div>
+
+              <div className="route-node node-dest">
+                <span className="node-halo" />
+                <span className="node-center" />
+                <div className="node-chip chip-dest">
+                  <span className="chip-kicker">DESTINATION</span>
+                  <span className="chip-name">Main Campus</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="route-stage-footer">
+              <span>Preview artwork · Not a live listing</span>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   );

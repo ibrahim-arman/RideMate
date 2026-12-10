@@ -18,22 +18,17 @@ export function SiteLayout({ children }) {
   const menuButtonRef = useRef(null);
   const wasDrawerOpen = useRef(false);
 
-  // Track scroll for elevated glass header
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setDrawerOpen(false);
   }, [location.pathname]);
 
-  // Sliding active-link indicator in desktop nav
   useLayoutEffect(() => {
     const updateIndicator = () => {
       if (!navRef.current) return;
@@ -54,7 +49,6 @@ export function SiteLayout({ children }) {
     return () => window.removeEventListener('resize', updateIndicator);
   }, [location.pathname, user]);
 
-  // Mobile drawer: body scroll lock, Escape to close, focus trap, restore focus
   useEffect(() => {
     if (!drawerOpen) {
       if (wasDrawerOpen.current && menuButtonRef.current) {
@@ -124,15 +118,33 @@ export function SiteLayout({ children }) {
 
   return (
     <div className="site-shell">
+      {/* Layered Aurora + Faded Grid + Grain */}
+      <div className="site-atmosphere" aria-hidden="true">
+        <div className="aurora-layer aurora-one" />
+        <div className="aurora-layer aurora-two" />
+        <div className="aurora-layer aurora-three" />
+        <div className="atmosphere-grid" />
+        <div className="atmosphere-grain" />
+      </div>
+
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
 
-      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="site-header-inner">
+      <header className={`site-header-wrap ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="site-header-bar">
           <Link className="site-brand" to="/" aria-label="RideMate home">
             <span className="site-brand-mark" aria-hidden="true">
-              R
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 17C7.5 17 9 7 13.5 7C17 7 16.5 15 20 15"
+                  stroke="white"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+                <circle cx="4.5" cy="17" r="2" fill="white" />
+                <circle cx="20" cy="15" r="2" fill="#67e8f9" />
+              </svg>
             </span>
             <span className="site-brand-text">RideMate</span>
           </Link>
@@ -149,7 +161,8 @@ export function SiteLayout({ children }) {
             <NavLink to="/" end>
               Home
             </NavLink>
-            <NavLink to="/styleguide">Styleguide</NavLink>
+            <NavLink to="/offers">Offers</NavLink>
+            <NavLink to="/requests">Requests</NavLink>
             {user && <NavLink to="/app">My account</NavLink>}
           </nav>
 
@@ -168,8 +181,8 @@ export function SiteLayout({ children }) {
                 <Link className="header-login" to="/login">
                   Log in
                 </Link>
-                <Button size="sm" className="header-cta" onClick={() => navigate('/signup')}>
-                  Create account
+                <Button size="sm" onClick={() => navigate('/signup')}>
+                  Get started
                 </Button>
               </>
             )}
@@ -214,7 +227,16 @@ export function SiteLayout({ children }) {
             aria-label="RideMate home"
           >
             <span className="site-brand-mark" aria-hidden="true">
-              R
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 17C7.5 17 9 7 13.5 7C17 7 16.5 15 20 15"
+                  stroke="white"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+                <circle cx="4.5" cy="17" r="2" fill="white" />
+                <circle cx="20" cy="15" r="2" fill="#67e8f9" />
+              </svg>
             </span>
             <span className="site-brand-text">RideMate</span>
           </Link>
@@ -235,8 +257,11 @@ export function SiteLayout({ children }) {
           <NavLink to="/" end onClick={() => setDrawerOpen(false)}>
             Home
           </NavLink>
-          <NavLink to="/styleguide" onClick={() => setDrawerOpen(false)}>
-            Styleguide
+          <NavLink to="/offers" onClick={() => setDrawerOpen(false)}>
+            Offers
+          </NavLink>
+          <NavLink to="/requests" onClick={() => setDrawerOpen(false)}>
+            Requests
           </NavLink>
           {user && (
             <NavLink to="/app" onClick={() => setDrawerOpen(false)}>
@@ -278,7 +303,7 @@ export function SiteLayout({ children }) {
                   navigate('/signup');
                 }}
               >
-                Create account
+                Get started
               </Button>
             </>
           )}
@@ -307,7 +332,8 @@ export function SiteLayout({ children }) {
           </div>
           <div className="footer-links" aria-label="Footer navigation">
             <Link to="/">Home</Link>
-            <Link to="/styleguide">Styleguide</Link>
+            <Link to="/offers">Offers</Link>
+            <Link to="/requests">Requests</Link>
             {user ? <Link to="/app">My account</Link> : <Link to="/login">Log in</Link>}
           </div>
           <span className="footer-copy">© {new Date().getFullYear()} RideMate</span>

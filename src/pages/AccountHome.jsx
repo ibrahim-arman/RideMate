@@ -13,7 +13,7 @@ export default function AccountHome() {
       <h1>Welcome, {fullName}</h1>
       <p className="account-intro">Your account is signed in and ready for the student profile and ride board.</p>
       <Card className="account-card"><span className="account-status-dot"/><div><strong>Account created</strong><p>{user?.email}</p></div></Card>
-      <div className="phase-next"><h2>Next: complete your student profile</h2><p>Ride listings and matching will be added in Phase 2. This page confirms your account is authenticated; it does not show sample rides.</p><Link to="/styleguide">Review the RideMate styleguide →</Link></div>
+      <div className="phase-next"><h2>Next: complete your student profile</h2><p>Ride listings and matching will be added in Phase 2. This page confirms your account is authenticated; it does not show sample rides.</p><Link to="/offers">Browse ride offers →</Link></div>
     </main>
   );
 }

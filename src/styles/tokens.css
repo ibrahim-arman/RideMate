@@ -1,66 +1,69 @@
 :root {
-  /* Brand & Legacy Aliases */
-  --navy-900: #07080f;
-  --navy-700: #161c33;
+  /* Legacy Aliases */
+  --navy-900: #05060b;
+  --navy-700: #13172b;
 
   /* Foundation Surfaces */
-  --bg: #07080f;
-  --bg-elevated: #0d101d;
-  --surface: rgba(16, 20, 36, 0.72);
-  --surface-solid: #111526;
-  --surface-hover: rgba(24, 30, 54, 0.86);
+  --bg: #05060b;
+  --bg-elevated: #0a0c16;
+  --surface: rgba(14, 17, 30, 0.72);
+  --surface-solid: #0f1322;
+  --surface-hover: rgba(22, 27, 46, 0.88);
   --surface-muted: rgba(255, 255, 255, 0.04);
-  --input-bg: rgba(9, 12, 24, 0.78);
+  --input-bg: rgba(8, 10, 20, 0.84);
 
   /* Borders */
-  --border: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
-  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.055);
 
-  /* Text (WCAG AA+ on #07080f and #111526) */
-  --text: #f3f6fc;
-  --text-secondary: #c5cede;
-  --text-muted: #98a4be;
-  --text-disabled: #77829c;
+  /* Text (WCAG AA+ on #05060b and #0f1322) */
+  --text: #f5f7ff;
+  --text-secondary: #cbd2e6;
+  --text-muted: #94a0ba;
+  --text-disabled: #727d96;
 
-  /* Vibrant Accents & Semantic */
+  /* Accents & Semantic */
   --accent: #38bdf8;
+  --accent-indigo: #6366f1;
   --accent-violet: #8b5cf6;
   --accent-blue: #3b82f6;
   --accent-cyan: #22d3ee;
+  --accent-mint: #2dd4bf;
   --accent-pink: #ec4899;
   --accent-amber: #f59e0b;
-  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-soft: rgba(56, 189, 248, 0.13);
 
   --success: #34d399;
-  --success-soft: rgba(52, 211, 153, 0.14);
+  --success-soft: rgba(52, 211, 153, 0.13);
   --warn: #fbbf24;
-  --warn-soft: rgba(251, 191, 36, 0.14);
+  --warn-soft: rgba(251, 191, 36, 0.13);
   --danger: #fb7185;
-  --danger-soft: rgba(251, 113, 133, 0.15);
+  --danger-soft: rgba(251, 113, 133, 0.14);
   --info: #38bdf8;
-  --info-soft: rgba(56, 189, 248, 0.14);
+  --info-soft: rgba(56, 189, 248, 0.13);
 
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 52%, #22d3ee 100%);
-  --gradient-secondary: linear-gradient(135deg, #ec4899 0%, #8b5cf6 55%, #3b82f6 100%);
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 42%, #38bdf8 100%);
+  --gradient-secondary: linear-gradient(135deg, #ec4899 0%, #8b5cf6 52%, #38bdf8 100%);
+  --gradient-headline: linear-gradient(115deg, #ffffff 0%, #c7d2fe 45%, #38bdf8 78%, #2dd4bf 100%);
   --gradient-subtle: linear-gradient(
     135deg,
-    rgba(139, 92, 246, 0.16) 0%,
-    rgba(59, 130, 246, 0.12) 52%,
-    rgba(34, 211, 238, 0.14) 100%
+    rgba(99, 102, 241, 0.16) 0%,
+    rgba(139, 92, 246, 0.12) 50%,
+    rgba(56, 189, 248, 0.15) 100%
   );
   --gradient-border: linear-gradient(
     135deg,
-    rgba(139, 92, 246, 0.55),
-    rgba(59, 130, 246, 0.4),
-    rgba(34, 211, 238, 0.55)
+    rgba(99, 102, 241, 0.5),
+    rgba(139, 92, 246, 0.35),
+    rgba(45, 212, 191, 0.45)
   );
   --gradient-hairline: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(139, 92, 246, 0.55) 28%,
-    rgba(34, 211, 238, 0.6) 72%,
+    rgba(99, 102, 241, 0.5) 26%,
+    rgba(56, 189, 248, 0.55) 74%,
     transparent 100%
   );
 
@@ -83,12 +86,12 @@
   --space-16: 64px;
 
   /* Shadows & Glows */
-  --shadow-sm: 0 4px 14px rgba(2, 4, 12, 0.42);
-  --shadow-md: 0 12px 32px rgba(2, 4, 14, 0.56);
-  --shadow-lg: 0 24px 60px rgba(2, 4, 14, 0.72);
-  --glow-primary: 0 0 28px rgba(99, 102, 241, 0.34), 0 0 56px rgba(34, 211, 238, 0.18);
-  --glow-subtle: 0 8px 28px rgba(59, 130, 246, 0.22);
-  --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.45), 0 0 0 6px rgba(139, 92, 246, 0.22);
+  --shadow-sm: 0 4px 16px rgba(2, 3, 10, 0.48);
+  --shadow-md: 0 14px 36px rgba(2, 3, 10, 0.62);
+  --shadow-lg: 0 28px 68px rgba(2, 3, 12, 0.78);
+  --glow-primary: 0 0 26px rgba(99, 102, 241, 0.38), 0 0 54px rgba(56, 189, 248, 0.18);
+  --glow-subtle: 0 8px 28px rgba(99, 102, 241, 0.24);
+  --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.45), 0 0 0 6px rgba(99, 102, 241, 0.22);
 
   /* Z-index Scale */
   --z-base: 1;
@@ -100,20 +103,21 @@
   /* Motion */
   --duration-fast: 150ms;
   --duration-base: 250ms;
-  --duration-slow: 400ms;
+  --duration-slow: 420ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-main: var(--font-sans);
 
   --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
-  --text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
-  --text-base: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
-  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
-  --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --text-2xl: clamp(1.85rem, 1.5rem + 1.5vw, 2.6rem);
-  --text-display: clamp(2.35rem, 1.8rem + 2.8vw, 4rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.14vw, 0.9375rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.18vw, 1.05rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.38vw, 1.35rem);
+  --text-xl: clamp(1.5rem, 1.3rem + 0.85vw, 2.05rem);
+  --text-2xl: clamp(1.9rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-display: clamp(2.55rem, 1.85rem + 3.2vw, 4.45rem);
 }

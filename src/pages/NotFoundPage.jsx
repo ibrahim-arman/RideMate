@@ -15,14 +15,14 @@ export default function NotFoundPage() {
         <p className="not-found-eyebrow">ROUTE NOT FOUND</p>
         <h1 id="not-found-title">This page is off the campus map</h1>
         <p className="not-found-copy">
-          The URL you requested does not match an active RideMate route. Head back home or explore the style guide.
+          The URL you requested does not match an active RideMate route. Head back home or browse the ride board.
         </p>
         <div className="not-found-actions">
           <Button size="md" onClick={() => navigate('/')}>
             Back to home
           </Button>
-          <Link className="not-found-link" to="/styleguide">
-            Open styleguide <span aria-hidden="true">→</span>
+          <Link className="not-found-link" to="/offers">
+            Browse ride offers <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
