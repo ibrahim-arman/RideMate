@@ -8,6 +8,7 @@ import AuthPage from './pages/AuthPage';
 import AccountHome from './pages/AccountHome';
 import TrustCenter from './pages/TrustCenter';
 import StyleGuide from './pages/StyleGuide';
+import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
   return <AuthProvider><BrowserRouter><SiteLayout><Routes>
@@ -19,6 +20,6 @@ export default function App() {
       <Route path="/app" element={<AccountHome />} />
       <Route path="/trust" element={<TrustCenter />} />
     </Route>
-    <Route path="*" element={<LandingPage />} />
+    <Route path="*" element={<NotFoundPage />} />
   </Routes></SiteLayout></BrowserRouter></AuthProvider>;
 }

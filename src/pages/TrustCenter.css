@@ -1,2 +1,125 @@
-﻿.setup-gate{min-height:100vh;background:#f6f8fb;display:grid;place-items:center;padding:24px;color:#172538;font-family:Inter,system-ui,-apple-system,sans-serif}.setup-card{width:min(540px,100%);background:#fff;border:1px solid #e5eaf0;border-radius:16px;padding:34px;box-shadow:0 10px 35px #1834510d}.setup-mark{height:42px;width:42px;background:#e7f6f3;border-radius:12px;display:grid;place-items:center;color:#087f73;font-weight:800;font-size:20px}.setup-eyebrow{margin-top:24px;font-size:10px;letter-spacing:1.1px;font-weight:750;color:#718096}.setup-card h1{font-size:25px;letter-spacing:-.5px;margin:7px 0 10px}.setup-copy{font-size:14px;line-height:1.65;color:#5e6c80}.setup-status{display:flex;align-items:center;gap:10px;margin:20px 0 25px;padding:12px;border:1px solid #e8edf2;background:#f8fafc;border-radius:9px;font-size:12px;color:#46566b}.setup-status span:first-child{height:19px;width:19px;display:grid;place-items:center;flex:none;border-radius:50%;background:#e5edf4;color:#536579;font-weight:700}.setup-card h2{font-size:14px;margin-bottom:10px}.setup-card ul{padding-left:20px;color:#617086;font-size:12px;line-height:1.8}.setup-card a{display:inline-block;color:#087f73;font-weight:650;font-size:12px;margin-top:22px;text-decoration:underline;text-underline-offset:3px}@media(max-width:520px){.setup-gate{padding:14px}.setup-card{padding:23px}.setup-card h1{font-size:22px}}
-.setup-doc-note{margin-top:22px;color:#087f73;font-weight:650;font-size:12px}
+﻿.setup-gate {
+  min-height: calc(100vh - 140px);
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-4);
+  color: var(--text);
+}
+
+.setup-card {
+  position: relative;
+  width: min(560px, 100%);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.setup-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient-border);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.setup-mark {
+  height: 44px;
+  width: 44px;
+  background: var(--gradient-primary);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: var(--glow-subtle);
+}
+
+.setup-eyebrow {
+  margin-top: var(--space-6);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.setup-card h1 {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 8px 0 10px;
+  color: var(--text);
+}
+
+.setup-copy {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.setup-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: var(--space-6) 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: var(--info-soft);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: #bae6fd;
+}
+
+.setup-status span:first-child {
+  height: 20px;
+  width: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.25);
+  color: #e0f2fe;
+  font-weight: 700;
+}
+
+.setup-card h2 {
+  font-size: var(--text-base);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  color: var(--text);
+}
+
+.setup-card ul {
+  padding-left: 20px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+.setup-doc-note {
+  margin-top: var(--space-6);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 520px) {
+  .setup-gate {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .setup-card {
+    padding: var(--space-6) var(--space-4);
+  }
+}
