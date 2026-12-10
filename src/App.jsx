@@ -1,29 +1,24 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import RequireAuth from './components/auth/RequireAuth';
+import { SiteLayout } from './components/layout/SiteLayout';
+import LandingPage from './pages/LandingPage';
+import AuthPage from './pages/AuthPage';
+import AccountHome from './pages/AccountHome';
+import TrustCenter from './pages/TrustCenter';
 import StyleGuide from './pages/StyleGuide';
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <div className="container" style={{ padding: '48px 16px' }}>
-              <h1>RideMate</h1>
-              <p style={{ marginTop: '8px', color: 'var(--text-muted)' }}>
-                Your campus. Your route. Your ride.
-              </p>
-              <div style={{ marginTop: '24px' }}>
-                <Link to="/styleguide" style={{ color: 'var(--accent)', fontWeight: 600 }}>
-                  View UI Style Guide &rarr;
-                </Link>
-              </div>
-            </div>
-          }
-        />
-        <Route path="/styleguide" element={<StyleGuide />} />
-      </Routes>
-    </BrowserRouter>
-  );
+  return <AuthProvider><BrowserRouter><SiteLayout><Routes>
+    <Route path="/" element={<LandingPage />} />
+    <Route path="/login" element={<AuthPage mode="login" />} />
+    <Route path="/signup" element={<AuthPage mode="signup" />} />
+    <Route path="/styleguide" element={<StyleGuide />} />
+    <Route element={<RequireAuth />}>
+      <Route path="/app" element={<AccountHome />} />
+      <Route path="/trust" element={<TrustCenter />} />
+    </Route>
+    <Route path="*" element={<LandingPage />} />
+  </Routes></SiteLayout></BrowserRouter></AuthProvider>;
 }

@@ -28,10 +28,11 @@ export function Button({
       type={type}
       className={`btn btn-${variant} btn-${size} ${loading ? 'btn-loading' : ''} ${className}`}
       disabled={disabled || loading}
+      aria-busy={loading || undefined}
       onClick={onClick}
     >
       {loading ? (
-        <span className="spinner"></span>
+        <><span className="spinner" aria-hidden="true"></span><span className="visually-hidden">{children}</span></>
       ) : children}
     </button>
   );

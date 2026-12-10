@@ -7,7 +7,7 @@ import { Icon } from '../components/ui/Icon';
 
 export default function StyleGuide() {
   return (
-    <div className="container" style={{ padding: '48px 16px' }}>
+    <main className="container" style={{ padding: '48px 16px' }}>
       <h1 style={{ marginBottom: '32px' }}>RideMate Style Guide</h1>
       
       <section style={{ marginBottom: '48px' }}>
@@ -81,7 +81,7 @@ export default function StyleGuide() {
           <Icon name="arrowRight" />
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 
