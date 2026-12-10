@@ -323,20 +323,67 @@ export function SiteLayout({ children }) {
 
       <footer className="site-footer">
         <div className="site-footer-inner">
-          <div className="footer-left">
-            <Link className="footer-brand" to="/">
-              <span className="footer-brand-dot" aria-hidden="true" />
-              RideMate
-            </Link>
-            <span className="footer-tagline">Campus rides, made simpler.</span>
+          <div className="footer-grid">
+            <div className="footer-brand-col">
+              <Link className="footer-brand" to="/">
+                <span className="site-brand-mark footer-mark" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 17C7.5 17 9 7 13.5 7C17 7 16.5 15 20 15"
+                      stroke="white"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="4.5" cy="17" r="2" fill="white" />
+                    <circle cx="20" cy="15" r="2" fill="#67e8f9" />
+                  </svg>
+                </span>
+                <span className="site-brand-text">RideMate</span>
+              </Link>
+              <p className="footer-tagline">
+                A student ride-sharing board being built around university schedules and trusted campus routes.
+              </p>
+            </div>
+
+            <div className="footer-col">
+              <h3>Explore</h3>
+              <ul>
+                <li><Link to="/">Home</Link></li>
+                <li><Link to="/offers">Ride offers</Link></li>
+                <li><Link to="/requests">Ride requests</Link></li>
+              </ul>
+            </div>
+
+            <div className="footer-col">
+              <h3>Account</h3>
+              <ul>
+                {user ? (
+                  <>
+                    <li><Link to="/app">My account</Link></li>
+                    <li><Link to="/trust">Trust center</Link></li>
+                  </>
+                ) : (
+                  <>
+                    <li><Link to="/signup">Create account</Link></li>
+                    <li><Link to="/login">Log in</Link></li>
+                  </>
+                )}
+              </ul>
+            </div>
+
+            <div className="footer-col">
+              <h3>Platform status</h3>
+              <div className="footer-status-card">
+                <span className="footer-status-dot" aria-hidden="true" />
+                <span>Marketplace in development · No sample rides shown</span>
+              </div>
+            </div>
           </div>
-          <div className="footer-links" aria-label="Footer navigation">
-            <Link to="/">Home</Link>
-            <Link to="/offers">Offers</Link>
-            <Link to="/requests">Requests</Link>
-            {user ? <Link to="/app">My account</Link> : <Link to="/login">Log in</Link>}
+
+          <div className="footer-bottom">
+            <span className="footer-copy">© {new Date().getFullYear()} RideMate. Built for campus communities.</span>
+            <span className="footer-meta">Phase 1 foundation · Public board preview</span>
           </div>
-          <span className="footer-copy">© {new Date().getFullYear()} RideMate</span>
         </div>
       </footer>
     </div>
