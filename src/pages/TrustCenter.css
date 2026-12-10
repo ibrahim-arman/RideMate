@@ -1,5 +1,5 @@
 ﻿.setup-gate {
-  min-height: calc(100vh - 140px);
+  min-height: calc(100vh - 160px);
   display: grid;
   place-items: center;
   padding: var(--space-8) var(--space-4);
@@ -8,12 +8,12 @@
 
 .setup-card {
   position: relative;
-  width: min(560px, 100%);
+  width: min(580px, 100%);
   background: var(--surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: var(--space-8);
   box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
@@ -44,14 +44,16 @@
   font-weight: 800;
   font-size: 20px;
   box-shadow: var(--glow-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .setup-eyebrow {
   margin-top: var(--space-6);
+  font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  color: var(--accent-cyan);
+  letter-spacing: 0.11em;
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .setup-card h1 {
@@ -109,8 +111,9 @@
 
 .setup-doc-note {
   margin-top: var(--space-6);
+  font-family: var(--font-mono);
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 500;
   font-size: var(--text-xs);
 }
 

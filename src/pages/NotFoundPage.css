@@ -1,5 +1,5 @@
 .not-found-page {
-  min-height: calc(100vh - 140px);
+  min-height: calc(100vh - 160px);
   display: grid;
   place-items: center;
   padding: var(--space-8) var(--space-4);
@@ -7,14 +7,14 @@
 
 .not-found-card {
   position: relative;
-  width: min(500px, 100%);
+  width: min(520px, 100%);
   padding: var(--space-8);
   text-align: center;
   background: var(--surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -35,10 +35,10 @@
 .not-found-code {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 4.5rem);
+  font-size: clamp(3.2rem, 7vw, 4.75rem);
   font-weight: 800;
   line-height: 1;
-  background: var(--gradient-primary);
+  background: var(--gradient-headline);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -46,10 +46,11 @@
 }
 
 .not-found-eyebrow {
+  font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  color: var(--accent-cyan);
+  letter-spacing: 0.11em;
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .not-found-card h1 {
@@ -77,7 +78,7 @@
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-secondary);
-  padding: 10px 14px;
+  padding: 10px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.03);
