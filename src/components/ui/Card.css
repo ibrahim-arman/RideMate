@@ -1,11 +1,19 @@
 .card {
+  position: relative;
   background-color: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   overflow: hidden;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 
 .card-p-none { padding: 0; }
-.card-p-sm { padding: var(--space-2); }
-.card-p-md { padding: var(--space-4); }
-.card-p-lg { padding: var(--space-6); }
+.card-p-sm { padding: var(--space-3); }
+.card-p-md { padding: var(--space-6); }
+.card-p-lg { padding: var(--space-8); }

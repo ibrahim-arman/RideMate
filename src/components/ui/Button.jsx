@@ -8,7 +8,7 @@ import './Button.css';
  *  loading?: boolean,
  *  disabled?: boolean,
  *  type?: 'button' | 'submit' | 'reset',
- *  onClick?: () => void,
+ *  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void,
  *  children: React.ReactNode,
  *  className?: string
  * }} props
@@ -21,7 +21,8 @@ export function Button({
   type = 'button',
   onClick,
   children,
-  className = ''
+  className = '',
+  ...rest
 }) {
   return (
     <button
@@ -30,6 +31,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       onClick={onClick}
+      {...rest}
     >
       {loading ? (
         <><span className="spinner" aria-hidden="true"></span><span className="visually-hidden">{children}</span></>

@@ -1,5 +1,5 @@
 .skeleton {
-  background-color: var(--border);
+  background-color: rgba(255, 255, 255, 0.07);
   position: relative;
   overflow: hidden;
 }
@@ -12,10 +12,10 @@
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0,
-    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.09) 50%,
     rgba(255, 255, 255, 0) 100%
   );
-  animation: shimmer 1.5s infinite;
+  animation: shimmer 1.6s infinite;
 }
 
 @keyframes shimmer {

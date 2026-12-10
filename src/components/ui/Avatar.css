@@ -3,12 +3,15 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-full);
-  background-color: var(--navy-700);
+  background: var(--gradient-primary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
   user-select: none;
   overflow: hidden;
   flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
 }
 
 .avatar-sm {

@@ -2,7 +2,7 @@ import React from 'react';
 import './Badge.css';
 
 /**
- * @param {{ children: React.ReactNode, variant?: 'neutral' | 'success' | 'warning' | 'error', className?: string }} props
+ * @param {{ children: React.ReactNode, variant?: 'neutral' | 'info' | 'success' | 'warning' | 'error', className?: string }} props
  */
 export function Badge({ children, variant = 'neutral', className = '' }) {
   return (
