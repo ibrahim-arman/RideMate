@@ -11,7 +11,14 @@
   justify-content: space-between;
   gap: var(--space-6);
   flex-wrap: wrap;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
+}
+
+.board-header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
 .board-eyebrow {
@@ -74,6 +81,39 @@
   color: var(--text);
   font-weight: 600;
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+}
+
+/* Filter Bar */
+.board-filter-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 180px auto;
+  gap: var(--space-3);
+  align-items: end;
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.board-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.board-filter-field label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.board-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 /* Neutral backend notice */
@@ -211,10 +251,10 @@
   gap: var(--space-3);
 }
 
-/* Future Real Listings Grid */
+/* Listings Grid */
 .board-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: var(--space-6);
 }
 
@@ -240,17 +280,42 @@
 .ride-listing-route {
   font-size: var(--text-lg);
   font-weight: 700;
+  color: var(--text);
+}
+
+.ride-listing-author {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.ride-author-dept {
+  color: var(--text-muted);
 }
 
 .ride-listing-notes {
   font-size: var(--text-sm);
   color: var(--text-secondary);
+  line-height: 1.55;
 }
 
 .ride-listing-footer {
   margin-top: auto;
   padding-top: var(--space-3);
   border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ride-listing-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 
 .ride-listing-seats {
@@ -259,8 +324,90 @@
   font-weight: 600;
 }
 
+.ride-listing-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.seat-request-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.seat-count-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  background: var(--input-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: var(--text-xs);
+}
+
+.ride-match-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ride-inline-link {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ride-inline-link:hover {
+  color: var(--accent-mint);
+}
+
+.ride-report-link {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.ride-report-link:hover {
+  color: var(--danger);
+}
+
+/* Post Modal Form */
+.board-post-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.board-post-row {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: var(--space-3);
+}
+
+.board-post-error {
+  font-size: var(--text-xs);
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  border-radius: var(--radius-xs);
+  padding: 10px 12px;
+}
+
+.board-post-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
 @media (max-width: 900px) {
   .board-skeleton-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .board-filter-bar {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -278,6 +425,14 @@
 
   .board-tab {
     text-align: center;
+  }
+
+  .board-filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .board-post-row {
+    grid-template-columns: 1fr;
   }
 
   .board-skeleton-grid {

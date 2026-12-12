@@ -164,6 +164,7 @@ export function SiteLayout({ children }) {
             <NavLink to="/offers">Offers</NavLink>
             <NavLink to="/requests">Requests</NavLink>
             {user && <NavLink to="/app">My account</NavLink>}
+            {user && <NavLink to="/trust">Trust</NavLink>}
           </nav>
 
           <div className="site-actions">
@@ -264,9 +265,14 @@ export function SiteLayout({ children }) {
             Requests
           </NavLink>
           {user && (
-            <NavLink to="/app" onClick={() => setDrawerOpen(false)}>
-              My account
-            </NavLink>
+            <>
+              <NavLink to="/app" onClick={() => setDrawerOpen(false)}>
+                My account
+              </NavLink>
+              <NavLink to="/trust" onClick={() => setDrawerOpen(false)}>
+                Trust center
+              </NavLink>
+            </>
           )}
         </nav>
 
