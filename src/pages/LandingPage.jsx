@@ -84,33 +84,6 @@ const PLANNED_STEPS = [
   },
 ];
 
-const ROADMAP_ITEMS = [
-  {
-    phase: 'Phase 1',
-    title: 'Auth & UI foundation',
-    status: 'Ready',
-    tone: 'ready',
-  },
-  {
-    phase: 'Phase 2',
-    title: 'Student profiles & ride board',
-    status: 'In progress',
-    tone: 'active',
-  },
-  {
-    phase: 'Phase 3',
-    title: 'Requests & seat matching',
-    status: 'Planned',
-    tone: 'planned',
-  },
-  {
-    phase: 'Phase 4',
-    title: 'Messaging & trust controls',
-    status: 'Planned',
-    tone: 'planned',
-  },
-];
-
 export default function LandingPage() {
   const { user, configured } = useAuth();
   const navigate = useNavigate();
@@ -179,7 +152,7 @@ export default function LandingPage() {
               <span className="hero-pill-dot" aria-hidden="true" />
               <span>CAMPUS CARPOOLING</span>
             </span>
-            <span className="hero-phase-tag">Marketplace in development</span>
+            <span className="hero-phase-tag">Now live</span>
           </div>
 
           <h1 id="hero-title" className="hero-headline">
@@ -188,7 +161,7 @@ export default function LandingPage() {
           </h1>
 
           <p className="hero-subtitle">
-            RideMate is an upcoming student ride-sharing board designed around university schedules, trusted campus communities, and clear trip coordination.
+            RideMate is live: a student ride-sharing board built around university schedules, trusted campus communities, and clear trip coordination.
           </p>
 
           <div className="hero-actions">
@@ -216,7 +189,7 @@ export default function LandingPage() {
 
           <p className="hero-footnote">
             <span className="footnote-dot" aria-hidden="true" />
-            <span>Authentication foundation ready · Listings launch in Phase 2</span>
+            <span>Live now · Post an offer or request a ride today</span>
           </p>
         </div>
 
@@ -373,40 +346,12 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 4. Honest Roadmap Strip */}
-      <section className="roadmap-section" aria-labelledby="roadmap-title" data-reveal>
-        <div className="roadmap-strip">
-          <div className="roadmap-strip-head">
-            <span className="section-eyebrow">BUILD STATUS</span>
-            <h2 id="roadmap-title">Where RideMate stands right now</h2>
-            <p>
-              The marketplace is still being built. No sample rides or placeholder users are shown on this site.
-            </p>
-          </div>
-
-          <div className="roadmap-items">
-            {ROADMAP_ITEMS.map((item) => (
-              <div key={item.phase} className={`roadmap-item tone-${item.tone}`}>
-                <div className="roadmap-item-top">
-                  <span className="roadmap-phase">{item.phase}</span>
-                  <span className="roadmap-status-badge">
-                    <span className="roadmap-dot" aria-hidden="true" />
-                    {item.status}
-                  </span>
-                </div>
-                <p className="roadmap-item-title">{item.title}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 5. Large Gradient CTA Panel */}
       <section className="cta-section" data-reveal aria-labelledby="cta-title">
         <div className="cta-panel">
           <div className="cta-panel-glow" aria-hidden="true" />
           <div className="cta-panel-copy">
-            <span className="section-eyebrow">EARLY ACCESS</span>
+            <span className="section-eyebrow">JOIN RIDEMATE</span>
             <h2 id="cta-title">Ready to explore the RideMate board?</h2>
             <p>
               Create your account ahead of launch or inspect the public ride offers and requests boards right now.
