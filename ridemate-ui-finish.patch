@@ -1,0 +1,319 @@
+From 534569a57ca59542271ce1cf28dceb04b6f4a602 Mon Sep 17 00:00:00 2001
+From: Lovable <agent@lovable.dev>
+Date: Sun, 13 Dec 2026 16:29:02 +0000
+Subject: [PATCH 1/5] Update landing page copy to say RideMate is live and
+ remove phase status cards
+
+---
+ src/pages/LandingPage.jsx | 63 +++------------------------------------
+ 1 file changed, 4 insertions(+), 59 deletions(-)
+
+diff --git a/src/pages/LandingPage.jsx b/src/pages/LandingPage.jsx
+index 88f2379..f3e0f18 100644
+--- a/src/pages/LandingPage.jsx
++++ b/src/pages/LandingPage.jsx
+@@ -84,33 +84,6 @@ const PLANNED_STEPS = [
+   },
+ ];
+ 
+-const ROADMAP_ITEMS = [
+-  {
+-    phase: 'Phase 1',
+-    title: 'Auth & UI foundation',
+-    status: 'Ready',
+-    tone: 'ready',
+-  },
+-  {
+-    phase: 'Phase 2',
+-    title: 'Student profiles & ride board',
+-    status: 'In progress',
+-    tone: 'active',
+-  },
+-  {
+-    phase: 'Phase 3',
+-    title: 'Requests & seat matching',
+-    status: 'Planned',
+-    tone: 'planned',
+-  },
+-  {
+-    phase: 'Phase 4',
+-    title: 'Messaging & trust controls',
+-    status: 'Planned',
+-    tone: 'planned',
+-  },
+-];
+-
+ export default function LandingPage() {
+   const { user, configured } = useAuth();
+   const navigate = useNavigate();
+@@ -179,7 +152,7 @@ export default function LandingPage() {
+               <span className="hero-pill-dot" aria-hidden="true" />
+               <span>CAMPUS CARPOOLING</span>
+             </span>
+-            <span className="hero-phase-tag">Marketplace in development</span>
++            <span className="hero-phase-tag">Now live</span>
+           </div>
+ 
+           <h1 id="hero-title" className="hero-headline">
+@@ -188,7 +161,7 @@ export default function LandingPage() {
+           </h1>
+ 
+           <p className="hero-subtitle">
+-            RideMate is an upcoming student ride-sharing board designed around university schedules, trusted campus communities, and clear trip coordination.
++            RideMate is live: a student ride-sharing board built around university schedules, trusted campus communities, and clear trip coordination.
+           </p>
+ 
+           <div className="hero-actions">
+@@ -216,7 +189,7 @@ export default function LandingPage() {
+ 
+           <p className="hero-footnote">
+             <span className="footnote-dot" aria-hidden="true" />
+-            <span>Authentication foundation ready · Listings launch in Phase 2</span>
++            <span>Live now · Post an offer or request a ride today</span>
+           </p>
+         </div>
+ 
+@@ -373,40 +346,12 @@ export default function LandingPage() {
+         </div>
+       </section>
+ 
+-      {/* 4. Honest Roadmap Strip */}
+-      <section className="roadmap-section" aria-labelledby="roadmap-title" data-reveal>
+-        <div className="roadmap-strip">
+-          <div className="roadmap-strip-head">
+-            <span className="section-eyebrow">BUILD STATUS</span>
+-            <h2 id="roadmap-title">Where RideMate stands right now</h2>
+-            <p>
+-              The marketplace is still being built. No sample rides or placeholder users are shown on this site.
+-            </p>
+-          </div>
+-
+-          <div className="roadmap-items">
+-            {ROADMAP_ITEMS.map((item) => (
+-              <div key={item.phase} className={`roadmap-item tone-${item.tone}`}>
+-                <div className="roadmap-item-top">
+-                  <span className="roadmap-phase">{item.phase}</span>
+-                  <span className="roadmap-status-badge">
+-                    <span className="roadmap-dot" aria-hidden="true" />
+-                    {item.status}
+-                  </span>
+-                </div>
+-                <p className="roadmap-item-title">{item.title}</p>
+-              </div>
+-            ))}
+-          </div>
+-        </div>
+-      </section>
+-
+       {/* 5. Large Gradient CTA Panel */}
+       <section className="cta-section" data-reveal aria-labelledby="cta-title">
+         <div className="cta-panel">
+           <div className="cta-panel-glow" aria-hidden="true" />
+           <div className="cta-panel-copy">
+-            <span className="section-eyebrow">EARLY ACCESS</span>
++            <span className="section-eyebrow">JOIN RIDEMATE</span>
+             <h2 id="cta-title">Ready to explore the RideMate board?</h2>
+             <p>
+               Create your account ahead of launch or inspect the public ride offers and requests boards right now.
+-- 
+2.54.1
+
+
+From 880f5e317dd83722d30b482576b330bb37fcaacf Mon Sep 17 00:00:00 2001
+From: Lovable <agent@lovable.dev>
+Date: Sun, 13 Dec 2026 16:29:13 +0000
+Subject: [PATCH 2/5] Reword footer tagline and remove platform status box
+
+---
+ src/components/layout/SiteLayout.jsx | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/src/components/layout/SiteLayout.jsx b/src/components/layout/SiteLayout.jsx
+index 3f4b215..a3878fd 100644
+--- a/src/components/layout/SiteLayout.jsx
++++ b/src/components/layout/SiteLayout.jsx
+@@ -347,7 +347,7 @@ export function SiteLayout({ children }) {
+                 <span className="site-brand-text">RideMate</span>
+               </Link>
+               <p className="footer-tagline">
+-                A student ride-sharing board being built around university schedules and trusted campus routes.
++                The student ride-sharing board for university schedules and trusted campus routes.
+               </p>
+             </div>
+ 
+@@ -377,18 +377,11 @@ export function SiteLayout({ children }) {
+               </ul>
+             </div>
+ 
+-            <div className="footer-col">
+-              <h3>Platform status</h3>
+-              <div className="footer-status-card">
+-                <span className="footer-status-dot" aria-hidden="true" />
+-                <span>Marketplace in development · No sample rides shown</span>
+-              </div>
+-            </div>
+           </div>
+ 
+           <div className="footer-bottom">
+             <span className="footer-copy">© {new Date().getFullYear()} RideMate. Built for campus communities.</span>
+-            <span className="footer-meta">Phase 1 foundation · Public board preview</span>
++            <span className="footer-meta">Shared rides for Karachi campuses</span>
+           </div>
+         </div>
+       </footer>
+-- 
+2.54.1
+
+
+From 0065619c37e09649edb5a344e1aa2eaaa501f576 Mon Sep 17 00:00:00 2001
+From: Lovable <agent@lovable.dev>
+Date: Sun, 13 Dec 2026 16:29:13 +0000
+Subject: [PATCH 3/5] Add RideMate favicon
+
+---
+ index.html         | 1 +
+ public/favicon.svg | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 public/favicon.svg
+
+diff --git a/index.html b/index.html
+index 56243df..ccb9ff0 100644
+--- a/index.html
++++ b/index.html
+@@ -3,6 +3,7 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+     <meta name="theme-color" content="#05060b" />
+     <meta name="description" content="RideMate helps university students find and coordinate shared campus rides." />
+     <title>RideMate — Campus rides, together</title>
+diff --git a/public/favicon.svg b/public/favicon.svg
+new file mode 100644
+index 0000000..83f220d
+--- /dev/null
++++ b/public/favicon.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#05060b"/><path d="M12 44c10 0 14-24 26-24 9 0 8 18 14 18" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/><circle cx="13" cy="44" r="5" fill="#7c5cff"/><circle cx="52" cy="38" r="5" fill="#22d3ee"/></svg>
+-- 
+2.54.1
+
+
+From 9121a2cb19675e196e38e56762950642548bb90b Mon Sep 17 00:00:00 2001
+From: Lovable <agent@lovable.dev>
+Date: Sun, 13 Dec 2026 16:29:13 +0000
+Subject: [PATCH 4/5] Add vercel.json SPA rewrite to index.html
+
+---
+ vercel.json | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 vercel.json
+
+diff --git a/vercel.json b/vercel.json
+new file mode 100644
+index 0000000..0f32683
+--- /dev/null
++++ b/vercel.json
+@@ -0,0 +1,3 @@
++{
++  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
++}
+-- 
+2.54.1
+
+
+From cc275709984bffd5a48cd454148987b2f76ecca8 Mon Sep 17 00:00:00 2001
+From: Lovable <agent@lovable.dev>
+Date: Sun, 13 Dec 2026 16:29:14 +0000
+Subject: [PATCH 5/5] Loosen negative letter-spacing on headings
+
+---
+ src/components/layout/SiteLayout.css | 2 +-
+ src/pages/AccountHome.css            | 2 +-
+ src/pages/AuthPage.css               | 2 +-
+ src/pages/LandingPage.css            | 2 +-
+ src/pages/TrustCenter.css            | 2 +-
+ src/styles/base.css                  | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/components/layout/SiteLayout.css b/src/components/layout/SiteLayout.css
+index f3c03cc..cef404a 100644
+--- a/src/components/layout/SiteLayout.css
++++ b/src/components/layout/SiteLayout.css
+@@ -176,7 +176,7 @@
+   font-family: var(--font-display);
+   font-size: 1.12rem;
+   font-weight: 800;
+-  letter-spacing: -0.03em;
++  letter-spacing: -0.02em;
+   flex-shrink: 0;
+   transition: transform var(--duration-fast) var(--ease-out);
+ }
+diff --git a/src/pages/AccountHome.css b/src/pages/AccountHome.css
+index 56791ec..1d1d797 100644
+--- a/src/pages/AccountHome.css
++++ b/src/pages/AccountHome.css
+@@ -24,7 +24,7 @@
+ .account-page h1 {
+   font-size: var(--text-2xl);
+   font-weight: 800;
+-  letter-spacing: -0.03em;
++  letter-spacing: -0.02em;
+   margin: 8px 0 8px;
+   background: var(--gradient-headline);
+   -webkit-background-clip: text;
+diff --git a/src/pages/AuthPage.css b/src/pages/AuthPage.css
+index f94ba1b..1ac90fa 100644
+--- a/src/pages/AuthPage.css
++++ b/src/pages/AuthPage.css
+@@ -66,7 +66,7 @@
+ .auth-card h1 {
+   font-size: var(--text-xl);
+   font-weight: 800;
+-  letter-spacing: -0.025em;
++  letter-spacing: -0.015em;
+   margin: 6px 0 8px;
+   color: var(--text);
+ }
+diff --git a/src/pages/LandingPage.css b/src/pages/LandingPage.css
+index 0a41479..73aa9ea 100644
+--- a/src/pages/LandingPage.css
++++ b/src/pages/LandingPage.css
+@@ -58,7 +58,7 @@
+   font-size: var(--text-display);
+   font-weight: 800;
+   line-height: 1.03;
+-  letter-spacing: -0.04em;
++  letter-spacing: -0.03em;
+   margin: var(--space-6) 0 var(--space-4);
+   color: var(--text);
+ }
+diff --git a/src/pages/TrustCenter.css b/src/pages/TrustCenter.css
+index 1876365..ee57629 100644
+--- a/src/pages/TrustCenter.css
++++ b/src/pages/TrustCenter.css
+@@ -25,7 +25,7 @@
+ .trust-header h1 {
+   font-size: var(--text-2xl);
+   font-weight: 800;
+-  letter-spacing: -0.03em;
++  letter-spacing: -0.02em;
+   margin: 8px 0 8px;
+   background: var(--gradient-headline);
+   -webkit-background-clip: text;
+diff --git a/src/styles/base.css b/src/styles/base.css
+index bf3f986..12a0ba1 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -52,7 +52,7 @@ h3,
+ h4 {
+   font-family: var(--font-display);
+   color: var(--text);
+-  letter-spacing: -0.03em;
++  letter-spacing: -0.02em;
+ }
+ 
+ a {
+-- 
+2.54.1
+
