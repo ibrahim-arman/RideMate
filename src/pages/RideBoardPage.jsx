@@ -6,7 +6,9 @@ import {
   createRideOffer,
   createRideRequest,
   fetchMyMatches,
+  fetchMyRideRequestOffers,
   fetchRideListings,
+  offerToDrive,
   requestRideSeat,
 } from '../lib/rides';
 import { Badge, StatusBadge } from '../components/ui/Badge';
@@ -47,10 +49,13 @@ export default function RideBoardPage({ type = 'offers' }) {
     departureTime: getDefaultDepartureLocal(),
     seats: '2',
     notes: '',
+    genderRestriction: 'any',
   });
 
   const [seatChoices, setSeatChoices] = useState({});
   const [requestingOfferId, setRequestingOfferId] = useState(null);
+  const [requestOfferByRequestId, setRequestOfferByRequestId] = useState({});
+  const [offeringToDriveId, setOfferingToDriveId] = useState(null);
 
   const loadListings = useCallback(async () => {
     setLoading(true);
@@ -64,6 +69,13 @@ export default function RideBoardPage({ type = 'offers' }) {
       setMyMatches(matchesRes.items);
     } else {
       setMyMatches([]);
+    }
+
+    if (user?.id && configured && !isOffers) {
+      const requestOffersRes = await fetchMyRideRequestOffers(user.id, result.items.map((item) => item.id));
+      setRequestOfferByRequestId(Object.fromEntries(requestOffersRes.sent.map((offer) => [offer.request_id, offer])));
+    } else {
+      setRequestOfferByRequestId({});
     }
 
     setLoading(false);
@@ -114,6 +126,7 @@ export default function RideBoardPage({ type = 'offers' }) {
       departureTime: getDefaultDepartureLocal(),
       seats: isOffers ? '2' : '1',
       notes: '',
+      genderRestriction: 'any',
     });
     setPostOpen(true);
   }
@@ -150,6 +163,7 @@ export default function RideBoardPage({ type = 'offers' }) {
           departureTime: formState.departureTime,
           seatsTotal: seatsNum,
           notes: formState.notes,
+          genderRestriction: formState.genderRestriction,
         });
         addToast('Ride offer published.', 'success');
       } else {
@@ -160,6 +174,7 @@ export default function RideBoardPage({ type = 'offers' }) {
           departureTime: formState.departureTime,
           seatsNeeded: seatsNum,
           notes: formState.notes,
+          genderRestriction: formState.genderRestriction,
         });
         addToast('Ride request published.', 'success');
       }
@@ -192,6 +207,23 @@ export default function RideBoardPage({ type = 'offers' }) {
       addToast(err?.message || 'Could not request seat.', 'error');
     } finally {
       setRequestingOfferId(null);
+    }
+  }
+
+  async function handleOfferToDrive(item) {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+    setOfferingToDriveId(item.id);
+    try {
+      const offer = await offerToDrive({ requestId: item.id, driverId: user.id });
+      setRequestOfferByRequestId((prev) => ({ ...prev, [item.id]: offer }));
+      addToast('Offer to drive sent to rider.', 'success');
+    } catch (err) {
+      addToast(err?.message || 'Could not send offer to drive.', 'error');
+    } finally {
+      setOfferingToDriveId(null);
     }
   }
 
@@ -396,6 +428,12 @@ export default function RideBoardPage({ type = 'offers' }) {
                   {author?.verification_status === 'verified' && (
                     <Badge variant="info">Verified</Badge>
                   )}
+                  {author?.nic_verified === true && (
+                    <Badge variant="success">NIC verified</Badge>
+                  )}
+                  {item.gender_restriction && item.gender_restriction !== 'any' && (
+                    <Badge variant="info">{item.gender_restriction === 'female' ? 'Girls only' : 'Boys only'}</Badge>
+                  )}
                 </div>
 
                 {item.notes && <p className="ride-listing-notes">{item.notes}</p>}
@@ -471,10 +509,24 @@ export default function RideBoardPage({ type = 'offers' }) {
                         <Link className="ride-inline-link" to="/app">
                           Your request · Manage →
                         </Link>
+                      ) : user ? (
+                        requestOfferByRequestId[item.id] ? (
+                          <div className="ride-match-pill">
+                            <StatusBadge status={requestOfferByRequestId[item.id].status} />
+                          </div>
+                        ) : (
+                          <Button
+                            size="sm"
+                            loading={offeringToDriveId === item.id}
+                            onClick={() => handleOfferToDrive(item)}
+                          >
+                            Offer to drive
+                          </Button>
+                        )
                       ) : (
-                        <Link className="ride-inline-link" to="/offers">
-                          View matching offers →
-                        </Link>
+                        <Button variant="secondary" size="sm" onClick={() => navigate('/login')}>
+                          Log in to offer
+                        </Button>
                       )}
                     </div>
                   )}
@@ -534,6 +586,17 @@ export default function RideBoardPage({ type = 'offers' }) {
               </Select>
             </FormField>
           </div>
+
+          <FormField label="Who can ride?">
+            <Select
+              value={formState.genderRestriction}
+              onChange={(e) => setFormState((prev) => ({ ...prev, genderRestriction: e.target.value }))}
+            >
+              <option value="any">Anyone</option>
+              <option value="male">Boys only</option>
+              <option value="female">Girls only</option>
+            </Select>
+          </FormField>
 
           <FormField label="Notes" hint="Pickup landmarks, return timing, or luggage space (optional).">
             <Textarea
