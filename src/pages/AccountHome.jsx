@@ -8,7 +8,9 @@ import {
   fetchMyProfile,
   fetchMyRideOffers,
   fetchMyRideRequests,
+  fetchMyRideRequestOffers,
   saveMyProfile,
+  updateRideRequestOfferStatus,
   updateMatchStatus,
 } from '../lib/rides';
 import { StatusBadge } from '../components/ui/Badge';
@@ -38,7 +40,11 @@ export default function AccountHome() {
     department: '',
     role: 'both',
     bio: '',
+    gender: '',
+    nicNumber: '',
   });
+  const [requestOffers, setRequestOffers] = useState([]);
+  const [sentRequestOffers, setSentRequestOffers] = useState([]);
   const [savingProfile, setSavingProfile] = useState(false);
   const [busyItemId, setBusyItemId] = useState(null);
 
@@ -57,8 +63,9 @@ export default function AccountHome() {
         fetchMyRideRequests(user.id),
         fetchMyMatches(user.id),
       ]);
+      const requestOffersRes = await fetchMyRideRequestOffers(user.id, requestsRes.items.map((item) => item.id));
 
-      const firstError = profileRes.error || offersRes.error || requestsRes.error || matchesRes.error;
+      const firstError = profileRes.error || offersRes.error || requestsRes.error || matchesRes.error || requestOffersRes.error;
       if (firstError) setDataError(firstError);
 
       setProfile(profileRes.profile);
@@ -68,10 +75,14 @@ export default function AccountHome() {
         department: profileRes.profile?.department || '',
         role: profileRes.profile?.role || 'both',
         bio: profileRes.profile?.bio || '',
+        gender: profileRes.profile?.gender || '',
+        nicNumber: profileRes.profile?.nic_number || '',
       });
       setMyOffers(offersRes.items);
       setMyRequests(requestsRes.items);
       setMatches(matchesRes.items);
+      setRequestOffers(requestOffersRes.received);
+      setSentRequestOffers(requestOffersRes.sent);
     } catch (err) {
       setDataError(err?.message || 'Unable to load account details.');
     } finally {
@@ -100,6 +111,10 @@ export default function AccountHome() {
       addToast('Enter your full name (at least 2 characters).', 'error');
       return;
     }
+    if (form.nicNumber.trim() && !/^\d{5}-?\d{7}-?\d$/.test(form.nicNumber.trim())) {
+      addToast('Enter a valid 13-digit NIC number, with dashes optional.', 'error');
+      return;
+    }
 
     setSavingProfile(true);
     try {
@@ -110,6 +125,8 @@ export default function AccountHome() {
         department: form.department,
         role: form.role,
         bio: form.bio,
+        gender: form.gender,
+        nicNumber: form.nicNumber,
       });
       setProfile(updated);
       addToast('Student profile saved.', 'success');
@@ -128,6 +145,19 @@ export default function AccountHome() {
       await loadAccountData();
     } catch (err) {
       addToast(err?.message || 'Could not update seat request.', 'error');
+    } finally {
+      setBusyItemId(null);
+    }
+  }
+
+  async function handleRequestOfferAction(offerId, status) {
+    setBusyItemId(offerId);
+    try {
+      await updateRideRequestOfferStatus(offerId, status);
+      addToast(status === 'cancelled' ? 'Driver offer cancelled.' : `Driver offer ${status}.`, 'success');
+      await loadAccountData();
+    } catch (err) {
+      addToast(err?.message || 'Could not update driver offer.', 'error');
     } finally {
       setBusyItemId(null);
     }
@@ -259,6 +289,30 @@ export default function AccountHome() {
                     <option value="rider">Rider</option>
                     <option value="driver">Driver</option>
                   </Select>
+                </FormField>
+              </div>
+
+              <div className="account-form-row">
+                <FormField label="Gender">
+                  <Select
+                    value={form.gender}
+                    onChange={(e) => setForm((prev) => ({ ...prev, gender: e.target.value }))}
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </Select>
+                </FormField>
+
+                <FormField label="NIC number" hint="13 digits; dashes are optional.">
+                  <Input
+                    value={form.nicNumber}
+                    onChange={(e) => setForm((prev) => ({ ...prev, nicNumber: e.target.value }))}
+                    placeholder="12345-1234567-1"
+                    inputMode="numeric"
+                    maxLength={15}
+                    pattern="[0-9]{5}-?[0-9]{7}-?[0-9]"
+                  />
                 </FormField>
               </div>
 
@@ -482,6 +536,27 @@ export default function AccountHome() {
                     <p className="item-meta">
                       {new Date(req.departure_time).toLocaleString()} · {req.seats_needed} {req.seats_needed === 1 ? 'seat' : 'seats'} needed
                     </p>
+                    {requestOffers.filter((offer) => offer.request_id === req.id).length > 0 && (
+                      <ul className="account-list">
+                        {requestOffers.filter((offer) => offer.request_id === req.id).map((offer) => (
+                          <li key={offer.id} className="account-list-item">
+                            <div className="item-main">
+                              <div className="item-top-row">
+                                <strong>{offer.driver_profile?.full_name || 'Driver'}</strong>
+                                <StatusBadge status={offer.status} />
+                              </div>
+                              {offer.message && <p className="item-meta">{offer.message}</p>}
+                            </div>
+                            {offer.status === 'pending' && (
+                              <div className="item-actions">
+                                <Button size="sm" loading={busyItemId === offer.id} onClick={() => handleRequestOfferAction(offer.id, 'accepted')}>Accept</Button>
+                                <Button variant="secondary" size="sm" loading={busyItemId === offer.id} onClick={() => handleRequestOfferAction(offer.id, 'declined')}>Decline</Button>
+                              </div>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                   {req.status === 'open' && (
                     <div className="item-actions">
@@ -493,6 +568,36 @@ export default function AccountHome() {
                       >
                         Cancel request
                       </Button>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+
+        <Card className="account-section-card">
+          <div className="section-heading">
+            <h2>Offers to drive</h2>
+          </div>
+          {loading ? (
+            <Skeleton width="100%" height="96px" />
+          ) : sentRequestOffers.length === 0 ? (
+            <p className="account-empty">You haven&apos;t offered to drive on any requests yet.</p>
+          ) : (
+            <ul className="account-list">
+              {sentRequestOffers.map((offer) => (
+                <li key={offer.id} className="account-list-item">
+                  <div className="item-main">
+                    <div className="item-top-row">
+                      <strong>{offer.request?.origin || 'Origin'} → {offer.request?.destination || 'Campus'}</strong>
+                      <StatusBadge status={offer.status} />
+                    </div>
+                    <p className="item-meta">Rider: {offer.rider_profile?.full_name || 'Student'}</p>
+                  </div>
+                  {(offer.status === 'pending' || offer.status === 'accepted') && (
+                    <div className="item-actions">
+                      <Button variant="danger" size="sm" loading={busyItemId === offer.id} onClick={() => handleRequestOfferAction(offer.id, 'cancelled')}>Cancel</Button>
                     </div>
                   )}
                 </li>

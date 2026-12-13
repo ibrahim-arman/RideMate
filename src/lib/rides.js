@@ -147,7 +147,7 @@ export async function fetchRideListings(type, filters = {}) {
 /**
  * Create a ride offer as the signed-in driver.
  */
-export async function createRideOffer({ driverId, origin, destination, departureTime, seatsTotal, notes }) {
+export async function createRideOffer({ driverId, origin, destination, departureTime, seatsTotal, notes, genderRestriction = 'any' }) {
   if (!supabaseConfigured || !supabase) {
     throw new Error('Supabase is not configured in .env.local.');
   }
@@ -164,6 +164,7 @@ export async function createRideOffer({ driverId, origin, destination, departure
       seats_available: seats,
       status: 'open',
       notes: notes?.trim() ? notes.trim() : null,
+      gender_restriction: genderRestriction,
     })
     .select('*')
     .single();
@@ -175,7 +176,7 @@ export async function createRideOffer({ driverId, origin, destination, departure
 /**
  * Create a ride request as the signed-in rider.
  */
-export async function createRideRequest({ riderId, origin, destination, departureTime, seatsNeeded, notes }) {
+export async function createRideRequest({ riderId, origin, destination, departureTime, seatsNeeded, notes, genderRestriction = 'any' }) {
   if (!supabaseConfigured || !supabase) {
     throw new Error('Supabase is not configured in .env.local.');
   }
@@ -191,6 +192,7 @@ export async function createRideRequest({ riderId, origin, destination, departur
       seats_needed: seats,
       status: 'open',
       notes: notes?.trim() ? notes.trim() : null,
+      gender_restriction: genderRestriction,
     })
     .select('*')
     .single();
@@ -263,6 +265,76 @@ export async function fetchMyRideRequests(userId) {
   }
 
   return { items: Array.isArray(data) ? data : [], error: null };
+}
+
+/** Fetch driver offers for the user's requests and offers made by the user. */
+export async function fetchMyRideRequestOffers(userId, requestIds = []) {
+  if (!supabaseConfigured || !supabase || !userId) {
+    return { received: [], sent: [], error: null };
+  }
+
+  try {
+    const [receivedRes, sentRes] = await Promise.all([
+      requestIds.length
+        ? supabase
+            .from('ride_request_offers')
+            .select('*')
+            .in('request_id', requestIds)
+            .order('created_at', { ascending: false })
+        : Promise.resolve({ data: [], error: null }),
+      supabase
+        .from('ride_request_offers')
+        .select('*, request:ride_requests(id, rider_id, origin, destination, departure_time)')
+        .eq('driver_id', userId)
+        .order('created_at', { ascending: false }),
+    ]);
+
+    const error = receivedRes.error || sentRes.error;
+    if (error) {
+      if (isMissingTableError(error)) return { received: [], sent: [], error: null };
+      return { received: [], sent: [], error: error.message };
+    }
+
+    const received = Array.isArray(receivedRes.data) ? receivedRes.data : [];
+    const sent = Array.isArray(sentRes.data) ? sentRes.data : [];
+    const profileIds = [...received.map((offer) => offer.driver_id), ...sent.map((offer) => offer.request?.rider_id)].filter(Boolean);
+    const profiles = await fetchPublicProfiles(profileIds);
+    return {
+      received: received.map((offer) => ({ ...offer, driver_profile: profiles[offer.driver_id] || null })),
+      sent: sent.map((offer) => ({ ...offer, rider_profile: profiles[offer.request?.rider_id] || null })),
+      error: null,
+    };
+  } catch (err) {
+    if (isMissingTableError(err)) return { received: [], sent: [], error: null };
+    return { received: [], sent: [], error: err?.message || 'Unable to load driver offers.' };
+  }
+}
+
+export async function offerToDrive({ requestId, driverId, message = null }) {
+  if (!supabaseConfigured || !supabase) {
+    throw new Error('Supabase is not configured in .env.local.');
+  }
+  const { data, error } = await supabase
+    .from('ride_request_offers')
+    .insert({ request_id: requestId, driver_id: driverId, message, status: 'pending' })
+    .select('*')
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function updateRideRequestOfferStatus(offerId, status) {
+  if (!supabaseConfigured || !supabase) {
+    throw new Error('Supabase is not configured in .env.local.');
+  }
+  const { data, error } = await supabase
+    .from('ride_request_offers')
+    .update({ status })
+    .eq('id', offerId)
+    .select('*')
+    .single();
+  if (error) throw error;
+  return data;
 }
 
 /**
@@ -390,7 +462,7 @@ export async function fetchMyProfile(userId) {
  * Save or create the signed-in user's own profile (excluding verification_status,
  * which is protected server-side).
  */
-export async function saveMyProfile({ id, fullName, universityEmail, department, role, bio }) {
+export async function saveMyProfile({ id, fullName, universityEmail, department, role, bio, gender, nicNumber }) {
   if (!supabaseConfigured || !supabase) {
     throw new Error('Supabase is not configured in .env.local.');
   }
@@ -402,6 +474,8 @@ export async function saveMyProfile({ id, fullName, universityEmail, department,
     department: department.trim(),
     role,
     bio: bio.trim(),
+    gender: gender || null,
+    nic_number: nicNumber?.trim() || null,
   };
 
   const { data, error } = await supabase
