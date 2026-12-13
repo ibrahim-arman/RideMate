@@ -20,6 +20,13 @@ const statusMap = {
   pending: { label: 'Pending', variant: 'warning' },
   accepted: { label: 'Accepted', variant: 'success' },
   declined: { label: 'Declined', variant: 'error' },
+  matched: { label: 'Matched', variant: 'info' },
+  unverified: { label: 'Unverified', variant: 'neutral' },
+  verified: { label: 'Verified', variant: 'success' },
+  rejected: { label: 'Rejected', variant: 'error' },
+  reviewing: { label: 'Reviewing', variant: 'warning' },
+  resolved: { label: 'Resolved', variant: 'success' },
+  dismissed: { label: 'Dismissed', variant: 'neutral' },
 };
 
 /**

@@ -58,7 +58,7 @@
   font-size: var(--text-display);
   font-weight: 800;
   line-height: 1.03;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   margin: var(--space-6) 0 var(--space-4);
   color: var(--text);
 }

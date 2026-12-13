@@ -164,6 +164,7 @@ export function SiteLayout({ children }) {
             <NavLink to="/offers">Offers</NavLink>
             <NavLink to="/requests">Requests</NavLink>
             {user && <NavLink to="/app">My account</NavLink>}
+            {user && <NavLink to="/trust">Trust</NavLink>}
           </nav>
 
           <div className="site-actions">
@@ -264,9 +265,14 @@ export function SiteLayout({ children }) {
             Requests
           </NavLink>
           {user && (
-            <NavLink to="/app" onClick={() => setDrawerOpen(false)}>
-              My account
-            </NavLink>
+            <>
+              <NavLink to="/app" onClick={() => setDrawerOpen(false)}>
+                My account
+              </NavLink>
+              <NavLink to="/trust" onClick={() => setDrawerOpen(false)}>
+                Trust center
+              </NavLink>
+            </>
           )}
         </nav>
 
@@ -341,7 +347,7 @@ export function SiteLayout({ children }) {
                 <span className="site-brand-text">RideMate</span>
               </Link>
               <p className="footer-tagline">
-                A student ride-sharing board being built around university schedules and trusted campus routes.
+                The student ride-sharing board for university schedules and trusted campus routes.
               </p>
             </div>
 
@@ -371,18 +377,11 @@ export function SiteLayout({ children }) {
               </ul>
             </div>
 
-            <div className="footer-col">
-              <h3>Platform status</h3>
-              <div className="footer-status-card">
-                <span className="footer-status-dot" aria-hidden="true" />
-                <span>Marketplace in development · No sample rides shown</span>
-              </div>
-            </div>
           </div>
 
           <div className="footer-bottom">
             <span className="footer-copy">© {new Date().getFullYear()} RideMate. Built for campus communities.</span>
-            <span className="footer-meta">Phase 1 foundation · Public board preview</span>
+            <span className="footer-meta">Shared rides for Karachi campuses</span>
           </div>
         </div>
       </footer>

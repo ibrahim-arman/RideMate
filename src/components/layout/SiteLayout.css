@@ -176,7 +176,7 @@
   font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   flex-shrink: 0;
   transition: transform var(--duration-fast) var(--ease-out);
 }

@@ -52,7 +52,7 @@ h3,
 h4 {
   font-family: var(--font-display);
   color: var(--text);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 a {
