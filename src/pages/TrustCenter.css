@@ -25,7 +25,7 @@
 .trust-header h1 {
   font-size: var(--text-2xl);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin: 8px 0 8px;
   background: var(--gradient-headline);
   -webkit-background-clip: text;
