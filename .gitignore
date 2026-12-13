@@ -24,8 +24,7 @@ dist-ssr
 *.sw?
 
 # Environment files
-.env*
-!.env.example
+
 
 # Local Netlify folder
 .netlify
